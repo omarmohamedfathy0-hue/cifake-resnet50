@@ -4,9 +4,17 @@ Can a network distinguish real images from synthetic examples on CIFAKE? The exp
 
 [Open the notebook](experiment.ipynb) · [Get the dataset on Kaggle](https://www.kaggle.com/datasets/birdy654/cifake-real-and-ai-generated-synthetic-images)
 
+## Current evaluation · December 31, 2026
+
+A local split audit found **378 exact RGB identities shared by the training and test directories**. The deployed ONNX sample scored 196/200 initially and **192/196 (97.96%)** after removing four overlapping cases and exact sample duplicates. The separate historical full-test result was 19,586/20,000 (97.93%); it was not rerun in full in this batch.
+
+The local directory audit does not establish the training provenance of the original checkpoint. Previously evaluated test data and exact-match filtering do not establish performance on independent image sources. Full original training remains incomplete.
+
+[Evaluation details and limitations](reports/current-evaluation/EVALUATION.md) · [Aggregate metrics](reports/current-evaluation/evaluation.json)
+
 ## Experiment record
 
-The original 20-epoch Kaggle run reached 97.93% test accuracy on 20,000 images. Best validation accuracy was 97.81% at epoch 18.
+The historical 20-epoch Kaggle run reported 97.93% test accuracy on 20,000 images. Read the current split-overlap warning above alongside this historical result. Best validation accuracy was 97.81% at epoch 18.
 
 The saved log lists 80,000 training and 20,000 validation images. The checkpoint selected by validation accuracy reached a test loss of 0.0596. The chart uses the original notebook output. The revised notebook has separate output files for new runs.
 
@@ -58,7 +66,7 @@ The notebook writes to `artifacts/cifake-resnet50/`. Change `OUT` before each ru
 
 Upsampling small images can amplify artifacts. A high score on this split gives little evidence about images from new generators, cameras or compression settings. A next experiment would hold out an entire image source.
 
-The repository contains code and documentation. Dataset files and trained weights stay local.
+The repository contains code and documentation. Dataset files and trained weights are not distributed in this repository.
 
 ## Offline test
 
